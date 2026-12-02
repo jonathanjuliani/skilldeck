@@ -6,6 +6,8 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-02
+
 ### Fixed
 
 - The link check fails only when a `jonathanjuliani` GitHub or raw URL returns 404 or 410. A placeholder, a third-party site, and a host that does not answer stay warnings, so one blocked gallery does not fail the run.
@@ -125,7 +127,8 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 Baseline. The manifests already said 0.1.0. History before this file is in git.
 
-[Unreleased]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.3...HEAD
+[1.2.3]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/jonathanjuliani/skilldeck/compare/v1.1.0...v1.2.0
