@@ -211,7 +211,7 @@ After skilldeck phase 2:
 | --- | --- |
 | `https://github.com/jonathanjuliani/skills` | Redirects to `jonathanjuliani/skilldeck`, this repo |
 | `https://github.com/jonathanjuliani/skilldeck` | One plugin, `skilldeck`, not the hub |
-| `https://github.com/jonathanjuliani/skilldeck-hub` | Archived, migration paragraph only |
+| `jonathanjuliani/skilldeck-hub` | Does not resolve. The hub was not kept. |
 | `npm view @jonathanjuliani/skilldeck` | Deprecation message, no new feature release |
 | `npx skills add jonathanjuliani/skills --list` | 36 skills |
 | A new repo named `skills` under the account | Not created |

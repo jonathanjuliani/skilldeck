@@ -8,7 +8,9 @@ registered, a cross-reference to a skill that does not exist, and a relative
 link to a reference file that has been renamed or removed.
 
 Pass --links to also resolve external URLs. That is off by default because it
-needs the network and can flake; the rest of the run is offline and fast.
+needs the network. A 404 or 410 on a jonathanjuliani GitHub or raw URL fails
+the run. Another host, a placeholder, and a connection failure are warnings.
+The rest of the run is offline and fast.
 
 Pass --inventory to print a per-skill word-count table (SKILL.md body vs
 companions). The table is additive; validation still runs.
@@ -675,9 +677,21 @@ for required in ("AGENTS.md",):
 
 if "--links" in sys.argv:
     import urllib.request, urllib.error
+    from urllib.parse import urlparse
     # URLs inside a code fence are illustrative, and RFC 2606 reserves the
     # example domains for exactly that, so neither is a link to resolve.
+    # Angle brackets and braces are placeholders (<slug>, {id}), not paths.
     RESERVED = ("example.com", "example.org", "example.net", "localhost")
+    FIRST_PARTY = ("github.com", "raw.githubusercontent.com")
+
+    def first_party(url):
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        path = parsed.path or ""
+        return host in FIRST_PARTY and path.startswith("/jonathanjuliani/")
+
     urls = set()
     for f in [*ROOT.glob("**/*.md")]:
         if ".git" in f.parts: continue
@@ -693,6 +707,8 @@ if "--links" in sys.argv:
             # otherwise be requested with the closer attached and 404.
             for u in re.findall(r"https://[^\s)\]]+", line):
                 u = u.rstrip("`.,;:!?\"'*")
+                if any(c in u for c in "<>{}"):
+                    continue
                 if not any(d in u for d in RESERVED):
                     urls.add(u)
     for url in sorted(urls):
@@ -703,10 +719,17 @@ if "--links" in sys.argv:
         except urllib.error.HTTPError as e:
             # 403/405: host refuses HEAD or this user agent. 429: rate limit.
             # The host answered, so the link is not dead.
-            if e.code not in (403, 405, 429):
-                errors.append(f"dead link: {url} ({e.code})")
+            if e.code in (403, 405, 429):
+                continue
+            # A missing page on this account is a link we own. A third-party
+            # 404, or a 5xx, is their outage and must not fail the run.
+            note = f"dead link: {url} ({e.code})"
+            if e.code in (404, 410) and first_party(url):
+                errors.append(note)
+            else:
+                warnings.append(note)
         except Exception as e:
-            errors.append(f"unreachable link: {url} ({type(e).__name__})")
+            warnings.append(f"unreachable link: {url} ({type(e).__name__})")
 
 if yaml is None:
     print("WARNING: pyyaml not found, so frontmatter is only partially checked.")

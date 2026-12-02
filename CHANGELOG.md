@@ -6,6 +6,10 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 ## [Unreleased]
 
+### Fixed
+
+- The link check fails only when a `jonathanjuliani` GitHub or raw URL returns 404 or 410. A placeholder, a third-party site, and a host that does not answer stay warnings, so one blocked gallery does not fail the run.
+
 ## [1.2.2] - 2026-11-10
 
 ### Added
