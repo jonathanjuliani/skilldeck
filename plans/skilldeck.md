@@ -104,7 +104,7 @@ Tasks:
 Acceptance criteria:
 
 - `https://github.com/jonathanjuliani/skills` redirects to `https://github.com/jonathanjuliani/skilldeck` and the page is this repo (36 skills, one plugin).
-- `https://github.com/jonathanjuliani/skilldeck-hub` is archived and its README does not offer `skills@skilldeck` as a current install.
+- `jonathanjuliani/skilldeck-hub` does not resolve. The hub was not kept, so there is no README to check.
 - `npm view @jonathanjuliani/skilldeck` shows the deprecation message.
 - `claude plugin marketplace add jonathanjuliani/skilldeck` registers a marketplace whose `name` is `skilldeck` and whose plugin is `skilldeck`.
 - `npx skills add jonathanjuliani/skills --list` still lists the skills, through the redirect.

@@ -35,10 +35,10 @@ jobs:
         run: python3 scripts/test-manus-package.py "$RUNNER_TEMP/manus"
 
   links:
-    # External links need the network and can flake, so they run separately and
-    # never block a merge on someone else's outage.
+    # A 404 or 410 on a jonathanjuliani GitHub or raw URL fails this job.
+    # Another site, a placeholder, or a host that does not answer is a warning
+    # and does not fail the run.
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
