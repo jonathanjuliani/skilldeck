@@ -11,7 +11,7 @@ The defining constraint: the first question is never "which library", it is "is 
 
 ## Classify the state
 
-- **Server state.** Data that originates on a server and can change without this client: lists, records, user data, anything fetched. It is a cache, with staleness, refetching, and invalidation as first-class concerns. Manage it with a server-state library (resolved via resolve-conventions; TanStack Query is the community default for web and RN). Never copy it into local component state and try to keep it in sync by hand.
+- **Server state.** Data that originates on a server and can change without this client: lists, records, user data, anything fetched. It is a cache, with staleness, refetching, and invalidation as first-class concerns. Manage it with a server-state library (resolved via resolve-conventions; TanStack Query is the community default for web and RN). Never copy it into local component state and try to keep it in sync by hand. The UI branches on that cache's loading, error, and stale flags rather than on a second boolean kept beside a copy of the data.
 - **Client state.** State the UI owns and the server never sees: which tab is open, a draft input, a toggled panel, a wizard step. Manage it with the lightest thing that works.
 
 ## Choose the client-state tool by scope

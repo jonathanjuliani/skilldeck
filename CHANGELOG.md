@@ -6,6 +6,10 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 ## [Unreleased]
 
+### Added
+
+- `frontend-craft` says what a web or React Native surface shows while a request is in flight or has failed: reserved layout on first load, last content kept on refetch, and empty kept distinct from error. `design-review` scores those states. `create` hands a fetching screen to `frontend-craft` before a success-only render.
+
 ## [1.2.3] - 2026-12-02
 
 ### Fixed

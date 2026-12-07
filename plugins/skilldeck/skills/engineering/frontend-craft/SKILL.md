@@ -1,6 +1,6 @@
 ---
 name: frontend-craft
-description: Build React and React Native interfaces in code that are well composed and accessible, covering component boundaries, props, and the accessibility obligations that hold at every visual choice. Use when creating or changing UI, building a component or screen, or reviewing component structure and accessibility. Takes the visual direction from design-brief and defers library choices to resolve-conventions. Not for judging whether the resulting interface is any good, which is design-review, and not for a form's validation and error-recovery behavior, which is forms.
+description: Build React and React Native interfaces in code that are well composed and accessible, covering component boundaries, props, and the accessibility obligations that hold at every visual choice. Use when creating or changing UI, building a component or screen, reviewing component structure and accessibility, or when a screen fetches or submits and the user waits or can see a failure. Takes the visual direction from design-brief and defers library choices to resolve-conventions. Not for judging whether the resulting interface is any good, which is design-review, and not for a form's validation and error-recovery behavior, which is forms.
 ---
 
 # Frontend craft
@@ -23,7 +23,7 @@ Build to the read, and say which part of it a decision came from when it is not 
 - **Ask the platform first.** A container query, `:has()`, `color-mix()` or `text-wrap: balance` replaces a surprising amount of component JavaScript and several dependencies. When a platform CSS feature would replace component JavaScript, read [modern-css.md](modern-css.md).
 - **Split when a reason appears, not in advance.** A long component that does one thing is fine. Extract when a piece is reused, or when a part changes for reasons the rest does not.
 - **State is a separate question.** Call the Skill tool with "state-management" for where a piece of state lives. Do not settle it inside a component by reflex.
-- When the client calls an API whose failure the user would notice, read [resilient-client.md](resilient-client.md).
+- When the client calls an API whose failure the user would notice, read [resilient-client.md](resilient-client.md). When the user waits on that request or can see it fail, read [async-states.md](async-states.md) for what the page or screen shows. The same states apply on the web and in React Native.
 
 ## Accessibility is part of building it
 
@@ -55,6 +55,7 @@ Call the Skill tool with "security-hardening" when this change can put a token, 
 | "Accessibility can come in a later pass" | The expensive parts are structural: element choice, focus order, labelling. A later pass rewrites markup rather than adding attributes |
 | "There is no design, so I will just make it look good" | "Good" with no read is the generated default. Getting a read is one sentence of work, and it belongs to `design-brief` |
 | "One more boolean prop is quicker than splitting this" | It is quicker this once, and each one multiplies the states the component can be in, which is why it eventually cannot be changed at all |
+| "A spinner is enough, and the error state can come later" | That is the happy path pretending to be done. A missing empty, error, or stale state is the layout jumping, a second submit, or a failure that looks like an empty list |
 
 ## When this does not apply
 
@@ -65,6 +66,8 @@ The accessibility obligations do not have an exception. They are the part that y
 ## Before you hand it over
 
 Check the interface for the three failures that most often survive: a control that cannot be reached or operated by keyboard, an input whose only label is its placeholder, and a component that grew a new boolean prop instead of being split.
+
+When the surface waits on a request, also check the three failures in [async-states.md](async-states.md): a region that renders only on success, an error that looks empty, and a refetch that throws away the content already on screen.
 
 For anything user-facing about to ship, call the Skill tool with "design-review" for a scored pass.
 

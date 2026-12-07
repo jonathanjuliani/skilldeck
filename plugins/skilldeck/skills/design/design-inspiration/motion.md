@@ -32,7 +32,7 @@ What kind of movement you are looking up. A capture can carry more than one type
 
 | Type | What it covers |
 | --- | --- |
-| **loading** | Wait, progress, skeleton, and first-paint substitution. The question is whether the wait explains that work is happening, or only stalls. |
+| **loading** | Wait, progress, skeleton, and first-paint substitution. The question is whether the wait explains that work is happening, or only stalls. On a product surface the wait reserves layout. A branded preloader or mascot is a signature. |
 | **transition** | Route, overlay, expand/collapse, and shared-element changes. Motion should keep context so the user knows what became what. |
 | **text** | Kinetic type, split reveals, variable-font morph, and headlines that change with scroll or state. |
 | **image** | Media reveals, hover substitution, clip or mask, and photography or 3D that moves as evidence rather than as wallpaper. |
