@@ -40,7 +40,7 @@ Every skill also carries the guardrails that earn their place in it: **When this
 - **security-hardening** (model-invoked): find where the system extends trust (untrusted input, access control, secrets, supply chain) and put the right control there. Also the trust pass when `create`, `api-design`, `frontend-craft`, or `forms` crosses a boundary.
 - **state-management** (model-invoked): separate server state from client state and pick the right tool for each.
 - **forms** (model-invoked): forms people can finish. Labels that persist, validation that fires at the right moment, errors that never destroy typed input, and submit that happens once.
-- **frontend-craft** (model-invoked): compose React and React Native components well and treat accessibility as part of the build, reaching for the platform before a dependency. Takes its direction from `design-brief`.
+- **frontend-craft** (model-invoked): compose React and React Native components well and treat accessibility as part of the build, reaching for the platform before a dependency. Takes its direction from `design-brief`. Includes what the user sees while a request is in flight or has failed, on web and on React Native.
 - **testing-strategy** (model-invoked): choose seams and test kinds, concentrate effort on critical paths, and run the red-green loop.
 - **debug** (model-invoked): reproduce a failure whose cause is unknown, fix that cause, pin it, and backfill a silent path. New code does not get its first signals here.
 - **verify-before-done** (model-invoked): set the observable criterion before starting, then prove it with fresh command output before claiming anything is done, fixed, or passing.

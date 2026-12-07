@@ -8,9 +8,9 @@ Each is scored 1 to 5 on the rubric in `SKILL.md`. Score what applies and say wh
 
 The interface always says what is going on.
 
-Look for: every async action has a pending state; submit disables while in flight; success is confirmed rather than assumed; the current location is visible in navigation; anything past a few seconds shows progress rather than a spinner that could mean anything.
+Look for: every async action has a pending state; submit disables while in flight; success is confirmed rather than assumed; the current location is visible in navigation; anything past a few seconds shows progress rather than a spinner that could mean anything. On any user-facing surface, a first load reserves the layout of the region; a refetch, including a pull-to-refresh, keeps the last content; empty, loading, and error are different states; past a few seconds, show a fraction only when one is known.
 
-Common failure: submit with no feedback, so the user clicks three times and creates three records.
+Common failure: submit with no feedback, so the user clicks three times and creates three records. A blank region that jumps when data arrives, or a refetch that swaps the list for a spinner, is the same failure on a read.
 
 ## 2. Match with the real world
 
@@ -72,9 +72,9 @@ Common failure: three equal feature cards, and colour applied until none of it s
 
 When something fails, the message is useful.
 
-Look for: plain language; the cause named; a specific next step; the message placed next to the field or action it concerns; the user's input preserved.
+Look for: plain language; the cause named; a specific next step; the message placed next to the field or action it concerns, or in the region that failed when the failure is a request; the user's input preserved. A toast is not the only signal. A timeout or a dropped connection must not look like an invitation to submit again.
 
-Common failure: a form that clears itself on a validation error.
+Common failure: a form that clears itself on a validation error. "Something went wrong" with no action, or an empty-state illustration on a failed request, leaves the user with nothing to do.
 
 ## 10. Help and documentation
 

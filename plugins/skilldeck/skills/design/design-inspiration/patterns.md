@@ -18,6 +18,9 @@ Patterns widespread enough that departing from them costs the user something.
 | Navigation that says where you are | Active state, breadcrumb, selected row. Cheap to add and the first thing missed when it is absent |
 | Empty states that teach | The first screen a new user sees is usually the empty one. It should say what goes here and offer the action that fills it |
 | Errors next to their cause | A message at the top of a form about a field at the bottom makes the user hunt. Say what is wrong, where, and how to fix it |
+| Layout reserved on first load | Blocks that match the rows, cards, or title keep a page or a screen from jumping, and they show the shape of what is coming. A centered spinner over a blank region does neither |
+| Empty, loading, and error stay distinct | A successful empty list teaches and offers an action. A failure names what broke and one way forward. One illustration for all three teaches the wrong cause |
+| Last content stays during a refetch | Replacing a list the user is scanning, including on a pull-to-refresh, throws away their place. A quiet indicator is enough |
 | A visible spacing scale | Consistent multiples of one base read as deliberate. Arbitrary values read as unfinished, even to people who cannot name why |
 
 ## Archetypes to choose between
@@ -61,3 +64,7 @@ The highest-signal list here. Each of these is common in generated interfaces an
 - **Colour as the only signal.** State communicated by hue alone fails for colour vision deficiency, in greyscale, and in bright sunlight.
 - **A dark theme retrofitted.** Inverting a palette designed in light produces contrast failures. Define by role from the start.
 - **Perfect data in every example.** Names that fit, no empty lists, no errors, no loading. The states that break a layout are the ones nobody mocked up.
+- **A full-page or full-screen spinner over content already on screen.** The user had a place. A refetch that blanks it takes that place away.
+- **Shimmer as decoration.** Layout reservation transfers. A page or screen that sparkles while it loads does not.
+- **An error that looks like an empty state.** The request failed. An illustration that says there is nothing to show teaches the wrong cause.
+- **A toast as the only sign a request failed.** The failure belongs in the region that failed, with one next step.

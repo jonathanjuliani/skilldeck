@@ -40,7 +40,7 @@ This is what a design review is for. Call the Skill tool with "design-review" to
 - **Whether colour is the only signal.** Contrast can pass while hue carries the entire meaning.
 - **Whether an error message is actionable.** Present, associated, and still useless is the common case.
 - **Whether the reduced-motion path is equivalent** rather than merely shorter or missing.
-- **Whether the empty, loading, error and partial states exist at all.** Nothing flags a state nobody built.
+- **Whether the empty, loading, error and partial states exist at all.** Nothing flags a state nobody built. A busy region with no status, and an outcome announced only by colour or by shimmer, are the same gap on React web and on React Native: `aria-busy` and a live region on the web, accessibility props on React Native.
 - **Whether the copy is readable** by the audience the brief named.
 
 ## The rule this file exists for

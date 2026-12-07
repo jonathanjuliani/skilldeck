@@ -87,7 +87,7 @@ Call the Skill tool with "security-hardening" when the form can put a token or s
 
 ## When this does not apply
 
-A single search input, a toggle, and an inline edit of one value are not forms in this sense. Reach for this at anything with several fields, anything that submits to a server, and anything a person could abandon partway.
+A single search input, a toggle, and an inline edit of one value are not forms in this sense. A list or a page that failed to load is not a field error: the region, the empty state, and the retry belong to the screen. Reach for this at anything with several fields, anything that submits to a server, and anything a person could abandon partway.
 
 Where the project has a form library and an established pattern, follow it. Consistency across forms matters more than any single improvement here, since people learn one form and expect the next.
 
