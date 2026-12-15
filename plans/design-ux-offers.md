@@ -228,6 +228,8 @@ Milestone: a campaign page gets one action and a section order before any visual
 
 Cut line: the avoid lines and the Geist sentence can wait. The one-offer sequence cannot.
 
+Status, 2026-12-15: done, nothing cut. The `**Landing sequence**` block cites ledger ids. Objection handling, ad matching and risk reversal are opinions in the ledger, so the sequence offers them instead of requiring them. The Geist sentence points at `frontend-craft`'s Candidates by read rather than restating the offer. `design-brief` gained one sentence and stays at 1,196 words: the domain-tag sentence lost its description of the store, which `design-inspiration` owns. The avoid-list line on CSS drawings describes what shipped pages avoid; the matching ledger entry stays an opinion.
+
 ## Phase 3: review companions and the craft-pass offer
 
 Two new files beside `skills/design/design-review/SKILL.md`, each opened by a short when-link in the body. The procedures stay out of the body.
