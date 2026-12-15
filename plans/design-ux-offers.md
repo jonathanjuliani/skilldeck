@@ -37,14 +37,14 @@ A new companion, `skills/design/design-inspiration/practices.md`. It belongs in 
 
 Each entry is one practice, written in our words, never quoted:
 
-```text
+```markdown
 ### motion-ease-out
-Rule: Entrances use ease-out, exits a faster ease-out. Ease-in is not used on interface motion.
-Strength: convention
-Scope: any surface where motion.dial is purposeful or cinematic
-Check: no ease-in on an interface transition; entering and leaving elements use an ease-out curve or the project's easing token
-Yields to: an existing easing token; the brief's motion dial
-Sources: emilkowalski/skills (animate), read 2026-12
+- **Rule:** Entrances and exits decelerate (ease-out). Ease-in is not used on interface motion.
+- **Strength:** convention
+- **Scope:** motion purposeful or cinematic
+- **Check:** no ease-in on an interface transition
+- **Yields to:** an existing easing token
+- **Sources:** emil, krehel, elaya
 ```
 
 The fields that matter:
@@ -54,17 +54,17 @@ The fields that matter:
 | Strength | Meaning | How a skill applies it |
 | --- | --- | --- |
 | `standard` | WCAG, platform HIG, or a browser spec | Enforced at every dial. Review scores a miss. (Most of these already live in `design-defaults.md`; the ledger only points at them) |
-| `convention` | Two or more independent sources agree, or one source plus shipped evidence in the capture store | Default. Follow it unless the project or read says otherwise, and say so when departing |
+| `convention` | Two independent sources agree, or one source whose check shows a visible failure (a clip, an overlap, a broken mirror, a hidden control) | Default. Follow it unless the project or read says otherwise, and say so when departing |
 | `opinion` | One source's taste or signature | Offered, never applied. The skill names it and waits for a yes |
 
 - **Scope** uses the brief's own vocabulary: surface kind, the three dials (variance, motion, density), motion complexity, and domain tags from `taxonomy.md`. `any` means general. A narrow scope is how a landing-only practice stays off a dense operations table.
 - **Check** is the observable test, in code or on screen. A practice with no check is an opinion, whatever its sources say.
 - **Yields to** names what outranks it. The project always does.
-- **Sources** names repo and skill, plus the date read. Two sources can back one practice; that is what promotes `opinion` to `convention`. A conflict between sources is recorded under the practice ("Sources disagree: ..."), not resolved silently.
+- **Sources** names short ids declared in the index's Sources table (repo, skill, what was read, the date), plus `wcag` with the criterion for a `standard`. Two sources can back one practice; that is what promotes `opinion` to `convention`. A conflict between sources is recorded under the practice ("Sources disagree: ..."), not resolved silently.
 
 Starting sources, read and distilled in phase 0: `emilkowalski/skills` (motion and interaction), `elayadesign/ai-design-skills` (landing pages and type), `MengTo/Skills` (cinematic build), `jakubkrehel/skills` (`better-*`: layout, type, colour, motion, interface). The prior-art rows already in `inspirations.md` (`educlopez/ui-craft`, `Leonxlnx/taste-skill`, `nextlevelbuilder/ui-ux-pro-max-skill`, `julianoczkowski/designer-skills`) are the second readers that can promote a practice to `convention`.
 
-Size: start with one file grouped by axis (motion, type, layout, colour, landing, interaction). Split into `practices-<axis>.md` only past roughly 300 lines, with `practices.md` kept as the index.
+Size: the first draft passed 300 lines, so it is split from the start: `practices.md` is the index (strengths, fields, sources, disagreements, what was left out) and `practices-motion.md`, `-type.md`, `-layout.md`, `-colour.md`, `-landing.md`, `-interface.md` hold the entries.
 
 ### Who reads it, and when
 
@@ -97,7 +97,7 @@ Rules for the table:
 
 ### Keeping it honest
 
-- **A validator check for ledger entries.** `scripts/validate.py` learns one rule: every `### ` entry in a `practices*.md` file has `Rule`, `Strength`, `Scope`, `Check` and `Sources`, `Strength` is one of the three values, and an `opinion` row has exactly one source or a disagreement note. This is the only validator change, and it needs no new dependency.
+- **A validator check for ledger entries.** `scripts/validate.py` checks every `### ` entry in a `practices-*.md` file: kebab-case unique id; `Rule`, `Strength`, `Scope`, `Check`, `Sources` present and in order (`Yields to` optional); strength is one of the three; every source id is declared in the index; a `standard` cites `wcag`; an `opinion` does not; and every axis file is linked from the index. This is the only validator change, and it needs no new dependency.
 - **Licence noted per source** in the inspirations row. Distilling ideas in our own words is fine; an unlicensed source (as `feature-sliced/skills` already notes) is still noted.
 - **Refresh by date.** Each source carries a "read" date. A refresh re-reads it, changes the rows that moved, and records the date. No crawler: this is a manual pass, confirmed with the user, like curating the capture store.
 
@@ -146,6 +146,15 @@ This comes first because every later phase writes or cites ledger rows. The rule
 4. Write `skills/design/design-inspiration/practices.md`: a short header (what the ledger is, the three strengths, how to filter by scope, the snapshot date), then the entries grouped by axis.
 5. Add the ledger check to `scripts/validate.py`.
 6. Show the user the draft ledger, grouped by strength, before wiring any skill to it. The opinions are where taste enters, so they get a yes or a cut row by row.
+
+Status, 2026-12-15: steps 1 to 5 done. The `SKILL.md` files of all four sources were read (plus `RECIPES.md` for `emil`; `krehel`'s reference files were not). The draft has 108 entries: 12 `standard`, 67 `convention`, 29 `opinion`. It is not linked from any `SKILL.md` yet, which the validator allows. Step 6 is the open stop.
+
+What reading changed in this plan:
+
+- **The convention bar.** Two sources agreeing was too strict for layout and CSS mechanics, which `krehel` alone covers and which fail visibly when missed. A single source now makes a `convention` when its check shows a visible failure.
+- **Sources disagree in four places** (spring bounce, choosing a typeface, built-in easing keywords, reduced motion on scroll stories). They are recorded in the index, not resolved.
+- **More was left out than planned.** It goes beyond the curves and scales: `elaya`'s font allow and ban lists, no italics, no hyphens, the mandatory tagline section, and its dark palette are house style. `meng`'s GSAP default and named scroll libraries are vendor choices. `krehel`'s motion library API detail is library-specific. All of these are listed under "Left out on purpose".
+- **`elaya` credits `taste-skill`**, so the two do not count as independent readers.
 
 Milestone: four references become a few dozen sourced, scoped, checkable rows, with none of their text copied.
 

@@ -372,6 +372,61 @@ if TAXONOMY.exists() and yaml is not None:
 elif TAXONOMY.exists() and yaml is None:
     warnings.append("design-inspiration seed taxonomy check skipped (pyyaml missing)")
 
+# Practices ledger: every entry is sourced, scoped and checkable, or it is an
+# opinion in disguise. The index declares the source ids; each axis file holds
+# `### id` entries whose fields come in a fixed order.
+PRACTICES_INDEX = ROOT / "skills/design/design-inspiration/practices.md"
+PRACTICE_FIELDS = ["Rule", "Strength", "Scope", "Check", "Yields to", "Sources"]
+PRACTICE_REQUIRED = {"Rule", "Strength", "Scope", "Check", "Sources"}
+if PRACTICES_INDEX.exists():
+    index_text = PRACTICES_INDEX.read_text()
+    source_ids = set(re.findall(r"^\| `([a-z0-9-]+)` \|", index_text, re.M))
+    if not source_ids:
+        errors.append(f"{PRACTICES_INDEX.relative_to(ROOT)}: no source ids in the Sources table")
+    seen_ids = {}
+    for path in sorted(PRACTICES_INDEX.parent.glob("practices-*.md")):
+        rel = path.relative_to(ROOT)
+        if f"]({path.name})" not in index_text:
+            errors.append(f"{rel}: not linked from practices.md under Axes")
+        for block in re.split(r"^### ", path.read_text(), flags=re.M)[1:]:
+            lines = block.splitlines()
+            pid = lines[0].strip()
+            where = f"{rel}: practice '{pid}'"
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", pid):
+                errors.append(f"{where}: id must be kebab-case with an axis prefix")
+            if pid in seen_ids:
+                errors.append(f"{where}: duplicate id, first in {seen_ids[pid]}")
+            seen_ids[pid] = rel
+            fields = []
+            for line in lines[1:]:
+                m = re.match(r"^- \*\*([A-Za-z ]+):\*\* (.+)$", line)
+                if m:
+                    fields.append((m.group(1), m.group(2).strip()))
+                elif line.startswith("## "):
+                    break
+            names = [n for n, _ in fields]
+            unknown = [n for n in names if n not in PRACTICE_FIELDS]
+            if unknown:
+                errors.append(f"{where}: unknown field(s) {', '.join(unknown)}")
+            missing = PRACTICE_REQUIRED - set(names)
+            if missing:
+                errors.append(f"{where}: missing {', '.join(sorted(missing))}")
+            known = [n for n in names if n in PRACTICE_FIELDS]
+            if known != sorted(known, key=PRACTICE_FIELDS.index):
+                errors.append(f"{where}: fields out of order, expected {', '.join(PRACTICE_FIELDS)}")
+            values = dict(fields)
+            strength = values.get("Strength")
+            if strength and strength not in {"standard", "convention", "opinion"}:
+                errors.append(f"{where}: strength '{strength}' is not standard, convention, or opinion")
+            cited = re.findall(r"\b([a-z][a-z0-9-]*)\b(?:\s*\([^)]*\))?", values.get("Sources", ""))
+            for sid in cited:
+                if sid not in source_ids:
+                    errors.append(f"{where}: source '{sid}' is not in the practices.md Sources table")
+            if strength == "standard" and "wcag" not in cited:
+                errors.append(f"{where}: a standard entry cites the criterion it rests on (wcag)")
+            if strength == "opinion" and "wcag" in cited:
+                errors.append(f"{where}: an entry backed by WCAG is a standard, not an opinion")
+
 # No silent external dependency. A bare `/name` for something this pack does not
 # ship reads as though the reader has it, which breaks the moment they do not.
 for f in sorted([*ROOT.glob("skills/**/*.md"), *ROOT.glob("docs/**/*.md"), ROOT / "README.md"]):

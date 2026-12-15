@@ -6,6 +6,10 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 ## [Unreleased]
 
+### Added
+
+- A practices ledger in `design-inspiration` (`practices.md` and six axis files): interface practices distilled in this pack's words from `emilkowalski/skills`, `elayadesign/ai-design-skills`, `MengTo/Skills` and `jakubkrehel/skills`, each with a strength (standard, convention, opinion), a scope in the brief's vocabulary, a check, and its sources. Draft, not yet read by any skill. `scripts/validate.py` checks every entry's fields, strength and sources.
+
 ## [1.2.4] - 2026-12-07
 
 ### Added
