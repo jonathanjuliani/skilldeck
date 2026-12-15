@@ -301,6 +301,8 @@ Under `## [Unreleased]` in `CHANGELOG.md`, record the motion gate and easing cor
 
 Milestone: a person reading the pack and an agent reading the skill see the same options.
 
+Status, 2026-12-15: done. The four rows sit in Optional companions, and each says which skill offers it and that nothing is installed without a yes. A paragraph under the table says the ideas are distilled into the ledger and the values stay upstream. In-sandbox `curl` got a 403 from the proxy, so the new links count as checked on the strength of the phase 0 fetches, which loaded all four repo pages with HTTP 200 that day. The older "Links verified 2026-09" date was not touched, because those links were not re-checked. The changelog already had a bullet per offer from the earlier phases.
+
 Cut line: the changelog line for the offers can be one bullet. If this phase is cut, each inspirations row ships with the phase that introduces its offer.
 
 ## Eval, after the skill text
