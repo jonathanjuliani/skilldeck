@@ -11,6 +11,15 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 - A practices ledger in `design-inspiration` (`practices.md` and six axis files): interface practices distilled in this pack's words from `emilkowalski/skills`, `elayadesign/ai-design-skills`, `MengTo/Skills` and `jakubkrehel/skills`, each with a strength (standard, convention, opinion), a scope in the brief's vocabulary, a check, and its sources. `scripts/validate.py` checks every entry's fields, strength and sources.
 - `design-brief` names the practices a proposal follows and offers, `frontend-craft` treats a missed standard or convention as not done, and `design-review` scores a missed standard or convention like any other finding.
 
+### Changed
+
+- `frontend-craft`'s design defaults gate motion on frequency and purpose before any duration or curve: keyboard and all-day actions stay instant, hover motion only runs on a fine pointer, and reduced motion keeps a short fade where it explains a change.
+- A new "Candidates by read" section offers an easing set, a typeface, a timeline library, or 3D only when the read opens that row and the project has not decided. Each is an offer that waits for a yes, and installs go through `dependency-choice`. None of them is a community default.
+
+### Fixed
+
+- The motion default no longer recommends ease-in for leaving. Entrances and exits both ease out.
+
 ## [1.2.4] - 2026-12-07
 
 ### Added

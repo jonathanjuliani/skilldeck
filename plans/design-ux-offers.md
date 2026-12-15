@@ -183,6 +183,8 @@ Milestone: a button, a toast, or a command palette can stay instant, and a missi
 
 Cut line: ship the frequency gate and the easing correction. Hover gating, scale-on-enter, and the Emil offer can follow in the same file.
 
+Status, 2026-12-15: done, nothing cut. The Motion section is a gate of seven rules, each citing its ledger id, above the duration table. The Easing row says ease-out for entering and leaving. The accessibility row now keeps a short fade under reduced motion and gives a scroll story its final state. `## Candidates by read` holds all four rows (easing set, typeface, timeline library, 3D), so phase 1 can point `motion.md` at it rather than restating the GSAP and Three.js offers. The `SKILL.md` bullet already named motion, from the wiring change.
+
 ## Phase 1: scroll, GSAP, Three.js
 
 File: `skills/design/design-inspiration/motion.md`. One new section, `## Building cinematic motion`, after `## Complexity` and before `## Types`.
