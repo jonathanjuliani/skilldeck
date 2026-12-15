@@ -47,7 +47,7 @@ The read decides the language; it does not produce the values. Call the Skill to
 
 ## When the read is genuinely ambiguous
 
-Ask **one** question, not a questionnaire, and only where two plausible reads produce materially different interfaces. Where you can infer it, infer it and say so, so the user can correct one sentence instead of answering six.
+Ask **one** question, not a questionnaire, and only where two plausible reads produce materially different interfaces. Where you can, infer it and say so. When someone asks for options and no established language exists, read [directions.md](directions.md).
 
 ## Rules
 

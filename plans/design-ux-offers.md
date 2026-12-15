@@ -280,6 +280,8 @@ Milestone: "I don't know the style" produces three unlike options. Every other b
 
 Cut line: this whole phase can wait.
 
+Status, 2026-12-15: done, nothing cut. The ambiguous-read paragraph keeps the one-question rule and links to `directions.md` with a when. The body is 1,194 words. `directions.md` says not to offer a school that cannot serve the audience just to make three, and gives each direction three lines: its read sentence, what it takes from which reference, and what it costs. It ends with one question. Comparing built versions side by side stays `frontend-craft`'s job.
+
 ## Phase 5: docs that match the offers
 
 New rows in the `## Optional companions` table of `docs/pack/inspirations.md`:
