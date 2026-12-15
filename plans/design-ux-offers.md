@@ -27,6 +27,80 @@ The pack already works this way for libraries: detect what is installed, and onl
 | Three.js | Cinematic and high complexity, and depth or a shader is the idea | A product screen, or a shader used as background | The same paragraph, with the default that you do not need it unless the scene is the point |
 | Krehel's `better-*` | A scored review is done and someone wants a craft pass on layout, type, colour, or motion | A copy change, or the scored table already answered the question | One line in `design-review/SKILL.md`, one row in `inspirations.md` |
 
+## References as checkable practices
+
+Naming a repository in an offer only helps when that skill is installed. To get value from the references whether they are installed or not, read each one, write down in our own words what it teaches, mark how general that teaching is, and turn it into something a skill can check. This is the alternative to both bans in "Not now": no seventh skill, no pasted files, and no font or library in the greenfield defaults. Instead, a ledger of practices and a table of candidates, each keyed to the read.
+
+### The practices ledger
+
+A new companion, `skills/design/design-inspiration/practices.md`. It belongs in `design-inspiration` because that skill already owns "which patterns are conventions rather than one product's signature", and `frontend-craft`, `design-brief` and `design-tokens` already call it. `design-review` gets one new call to it (no cycle: nothing `design-inspiration` reaches leads back to `design-review`).
+
+Each entry is one practice, written in our words, never quoted:
+
+```text
+### motion-ease-out
+Rule: Entrances use ease-out, exits a faster ease-out. Ease-in is not used on interface motion.
+Strength: convention
+Scope: any surface where motion.dial is purposeful or cinematic
+Check: no ease-in on an interface transition; entering and leaving elements use an ease-out curve or the project's easing token
+Yields to: an existing easing token; the brief's motion dial
+Sources: emilkowalski/skills (animate), read 2026-12
+```
+
+The fields that matter:
+
+- **Strength** is what makes general and specific cases different, and it decides how the rule is used:
+
+| Strength | Meaning | How a skill applies it |
+| --- | --- | --- |
+| `standard` | WCAG, platform HIG, or a browser spec | Enforced at every dial. Review scores a miss. (Most of these already live in `design-defaults.md`; the ledger only points at them) |
+| `convention` | Two or more independent sources agree, or one source plus shipped evidence in the capture store | Default. Follow it unless the project or read says otherwise, and say so when departing |
+| `opinion` | One source's taste or signature | Offered, never applied. The skill names it and waits for a yes |
+
+- **Scope** uses the brief's own vocabulary: surface kind, the three dials (variance, motion, density), motion complexity, and domain tags from `taxonomy.md`. `any` means general. A narrow scope is how a landing-only practice stays off a dense operations table.
+- **Check** is the observable test, in code or on screen. A practice with no check is an opinion, whatever its sources say.
+- **Yields to** names what outranks it. The project always does.
+- **Sources** names repo and skill, plus the date read. Two sources can back one practice; that is what promotes `opinion` to `convention`. A conflict between sources is recorded under the practice ("Sources disagree: ..."), not resolved silently.
+
+Starting sources, read and distilled in phase 0: `emilkowalski/skills` (motion and interaction), `elayadesign/ai-design-skills` (landing pages and type), `MengTo/Skills` (cinematic build), `jakubkrehel/skills` (`better-*`: layout, type, colour, motion, interface). The prior-art rows already in `inspirations.md` (`educlopez/ui-craft`, `Leonxlnx/taste-skill`, `nextlevelbuilder/ui-ux-pro-max-skill`, `julianoczkowski/designer-skills`) are the second readers that can promote a practice to `convention`.
+
+Size: start with one file grouped by axis (motion, type, layout, colour, landing, interaction). Split into `practices-<axis>.md` only past roughly 300 lines, with `practices.md` kept as the index.
+
+### Who reads it, and when
+
+The ledger is read with the read in hand, filtered by scope, never in full.
+
+| Skill | Moment | What it does with the ledger |
+| --- | --- | --- |
+| `design-brief` | After the one-sentence read | Nothing new in its body: its existing call to `design-inspiration` now also returns the practices whose scope matches the read, so the proposal can say which conventions it follows and which opinions it offers |
+| `design-inspiration` | When called with a read | One when-link in `SKILL.md`: "with a read and no reference, filter `practices.md` by scope". Trim the same number of words elsewhere, since the body is over budget |
+| `frontend-craft` | Before handing over UI | The rewritten design-defaults bullet (first slice) also says the matching `convention` rows are part of done. No net body growth |
+| `design-review` | After the heuristic table | A short "Practices" pass: each matching row is pass, miss, or not assessable, citing its id. Misses of a `convention` row join the ranked table. `opinion` rows appear only as offers, never as findings |
+
+### The candidates table, instead of community defaults
+
+`community-defaults.md` answers "what does a greenfield project use" without asking what the interface is. A font or a motion library needs the read, so those choices go in a new `## Candidates by read` section of `frontend-craft/design-defaults.md`, which is already "the design counterpart to the community defaults" and is outranked by the project the same way.
+
+| Decision | Read that opens it | Candidate | Why it fits that read | What wins instead |
+| --- | --- | --- | --- | --- |
+| Typeface | Landing or marketing page, no face settled | Geist, or another face the read supports | Neutral, legible at display and body sizes | A project face, a brand voice, editorial reads |
+| Easing set | Purposeful or cinematic motion, no curve token | A strong ease-out set, as in `emilkowalski/skills` | Interface motion feels faster when it decelerates | An existing easing token |
+| Timeline or scroll library | Cinematic, medium complexity, CSS is not enough | GSAP | One library owning a timeline and scroll | An installed motion library; CSS scroll-driven animation where it is enough |
+| 3D | Cinematic, high complexity, the scene is the point | Three.js | A real scene graph | Anything else; the default is that you do not need it |
+
+Rules for the table:
+
+- **Every row is an offer.** State the candidate and the reason, then wait. Never written silently.
+- **Installs go through `dependency-choice`**, which checks current adoption, so the table never pins a version or claims adoption itself.
+- **Snapshot date on the section**, like `community-defaults.md`, and re-checked when the choice matters.
+- **No row without a read.** If the "Read that opens it" column would say "any", the choice belongs in `resolve-conventions`, not here.
+
+### Keeping it honest
+
+- **A validator check for ledger entries.** `scripts/validate.py` learns one rule: every `### ` entry in a `practices*.md` file has `Rule`, `Strength`, `Scope`, `Check` and `Sources`, `Strength` is one of the three values, and an `opinion` row has exactly one source or a disagreement note. This is the only validator change, and it needs no new dependency.
+- **Licence noted per source** in the inspirations row. Distilling ideas in our own words is fine; an unlicensed source (as `feature-sliced/skills` already notes) is still noted.
+- **Refresh by date.** Each source carries a "read" date. A refresh re-reads it, changes the rows that moved, and records the date. No crawler: this is a manual pass, confirmed with the user, like curating the capture store.
+
 ## What the repo looks like today
 
 Checked on this branch at `v1.2.4`, so the phases below start from real text.
@@ -50,6 +124,9 @@ Checked on this branch at `v1.2.4`, so the phases below start from real text.
 
 | Item | Value | Effort | Notes |
 | --- | --- | --- | --- |
+| Practices ledger, read the four sources | High | Medium | Turns the references into checks that work whether or not they are installed. Phase 0 |
+| Candidates table in `design-defaults.md` | High | Low | Replaces the community-defaults idea with offers keyed to the read |
+| Ledger format check in `validate.py` | Medium | Low | Keeps every row checkable and sourced |
 | Motion gate, plus Emil's curves as an offer | High | Low | Corrects ease-in. Offers a curve only when the project has none |
 | Scroll story, plus GSAP and Three.js as offers | Medium | Low | Same file as the motion classification. Installs stay behind `dependency-choice` |
 | Landing sequence, honest assets, Geist as an offer | High | Low | One face among candidates, only when type is unset |
@@ -58,6 +135,21 @@ Checked on this branch at `v1.2.4`, so the phases below start from real text.
 | Three directions when asked | Medium | Low | Companion. The common path stays one sentence |
 | Inspirations rows and changelog | Low | Low | Lands with the offers, not as a separate product |
 | `design-review` eval | Medium | High | Own fixture and scorer. The skill text ships without it |
+
+## Phase 0: read the sources and start the ledger
+
+This comes first because every later phase writes or cites ledger rows. The rule examples in this plan are drafts from the transcript; nothing from the four repositories has been read yet.
+
+1. Read each source skill in full: `animate` in `emilkowalski/skills`, `landing-page-design` in `elayadesign/ai-design-skills`, `build-awwwards-quality-sites` in `MengTo/Skills`, and the five `better-*` skills in `jakubkrehel/skills`. Note each licence.
+2. For each, list the practices it teaches. Rewrite each in our words with a check. Drop anything that is a signature, a pasted value (curves, a type scale, a timeline setup), or a vendor recipe.
+3. Cross-read against the prior-art sources already in `inspirations.md` and the capture store. A practice with two readers, or one reader plus shipped evidence, is `convention`; otherwise `opinion`. Anything WCAG or HIG already says is `standard` and points at `design-defaults.md` instead of repeating it.
+4. Write `skills/design/design-inspiration/practices.md`: a short header (what the ledger is, the three strengths, how to filter by scope, the snapshot date), then the entries grouped by axis.
+5. Add the ledger check to `scripts/validate.py`.
+6. Show the user the draft ledger, grouped by strength, before wiring any skill to it. The opinions are where taste enters, so they get a yes or a cut row by row.
+
+Milestone: four references become a few dozen sourced, scoped, checkable rows, with none of their text copied.
+
+Cut line: the ledger can ship with the motion and landing axes only. The validator check ships with the first row.
 
 ## Thin first slice: the motion gate
 
@@ -73,6 +165,8 @@ Replace the `## Motion` table's rules with:
 - **Emil's curves.** When no easing token exists and motion is purposeful or cinematic, offer a strong ease-out from `emilkowalski/skills` (`animate`). Confirm before writing a value. On minimal motion, or a keyboard action, do not offer it.
 
 Keep the duration rows (150 to 250ms, 250 to 400ms) as they are.
+
+Each sourced rule above keeps one short line in `design-defaults.md` and names its ledger id; the source, scope and check live once, in the ledger. Add the `## Candidates by read` section in the same edit, with the easing row first.
 
 `SKILL.md` line 35 becomes one bullet that says the numbers for contrast, target size and motion are in `design-defaults.md`, and when to read it. Trim elsewhere in the same bullet so the body stays at or under 1,314 words.
 
@@ -146,7 +240,9 @@ Two new files beside `skills/design/design-review/SKILL.md`, each opened by a sh
 
 One line in `design-review/SKILL.md` (Output or Rules): when the scored table is done and someone wants a craft pass on layout, type, colour, or motion, that pass is `jakubkrehel/skills` (`better-layout`, `better-typography`, `better-colors`, `better-motion`, `better-interface`). This pack's review still finishes without them.
 
-One clause on the `design-review` line in `docs/pack/skills.md`: on a diff, it marks what the change introduced.
+A Practices pass in `design-review/SKILL.md`, after the heuristic table: Call the Skill tool with "design-inspiration" for the ledger rows that match the read, then mark each pass, miss, or not assessable, citing its id. Misses of a `convention` row join the ranked table; `opinion` rows are offers only. Keep the body under 1,200 words.
+
+One clause on the `design-review` line in `docs/pack/skills.md`: on a diff, it marks what the change introduced, and it checks the practices that match the read.
 
 Milestone: a pull-request review can say what the change did, a layout note is a visible failure, and a deeper craft pass is an offer.
 
@@ -178,6 +274,8 @@ New rows in the `## Optional companions` table of `docs/pack/inspirations.md`:
 | A timeline and scroll-story library, when cinematic motion is beyond CSS | GSAP, as used by `build-awwwards-quality-sites` in [MengTo/Skills](https://github.com/MengTo/Skills). Three.js only when the scene is the point |
 | A craft pass after a scored usability review | `better-layout`, `better-typography`, `better-colors`, `better-motion`, `better-interface` in [jakubkrehel/skills](https://github.com/jakubkrehel/skills) |
 
+Each row also says that the ideas are distilled into `design-inspiration/practices.md`, so the pack applies them without the source installed, and names the licence. Add a sentence under the table: the ledger is our reading of these sources on a date, not their text.
+
 Verify each link resolves before committing (the link check warns on third-party hosts but does not fail). Update the "Links verified" date.
 
 Under `## [Unreleased]` in `CHANGELOG.md`, record the motion gate and easing correction, the landing sequence, the two review passes, and that curves, Geist, GSAP, Three.js, and the craft pass are confirmed offers, not defaults.
@@ -205,21 +303,23 @@ A small forced set can show the table catches a planted defect. It cannot show a
 - No em-dashes. `-` list items, language on every fence, table rows start `| `.
 - No new skill: plugin manifests, the README skill map, `skill-map.svg`, and the design count stay at 6.
 - New companions are linked with a when, never listed at the top.
-- No new `Call the Skill tool` edge from `design-inspiration/SKILL.md` to `frontend-craft`. The only new operative call is `dependency-choice` from `motion.md`.
+- No new `Call the Skill tool` edge from `design-inspiration/SKILL.md` to `frontend-craft`. The new operative calls are `dependency-choice` from `motion.md` and `design-inspiration` from `design-review/SKILL.md`; neither closes a cycle.
 - No version bump in this work. A release waits for a clean `main` and `python3 scripts/version.py`.
 
 ## Not now
 
-- A seventh design skill, or pasting Emil's curves, Elaya's type scale, Meng's GSAP setup, or Krehel's `better-*` files.
-- Entries in `community-defaults.md` or `defaults.yaml` for a font or a motion library.
+- A seventh design skill. The ledger in `design-inspiration` and the passes in `design-review` do that job inside the skills that already own those decisions.
+- Pasting Emil's curves, Elaya's type scale, Meng's GSAP setup, or Krehel's `better-*` files. Their ideas enter as ledger rows in our words; their values stay in their repos.
+- Entries in `community-defaults.md` or `defaults.yaml` for a font or a motion library. Those choices go in `## Candidates by read`, where a read opens each row.
 - A version bump, plugin-manifest edits, or a skill-map regenerate.
 - Running the eval inside `validate.py` or CI.
 
 ## Done when
 
 - `python3 scripts/validate.py` passes, with no new warnings and `frontend-craft` and `design-brief` bodies not larger than today.
-- Each new companion (`layout.md`, `change.md`, `directions.md`) is opened by a when-link.
+- Each new companion (`practices.md`, `layout.md`, `change.md`, `directions.md`) is opened by a when-link.
+- Every ledger row has a strength, a scope, a check and a dated source, and the validator enforces it. `design-review` cites ledger ids; `frontend-craft` treats matching `convention` rows as part of done.
 - Every external option is one confirmed offer, the project's own choice wins, and the skill still finishes if the answer is no.
 - `## [Unreleased]` lists the motion gate, the landing sequence, the two review passes, and the offers.
 
-Build order: first slice, then phases 1 through 5. The eval waits until asked.
+Build order: phase 0 (with a stop to review the draft ledger), then the first slice, then phases 1 through 5. The eval waits until asked.
