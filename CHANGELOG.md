@@ -8,7 +8,8 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 ### Added
 
-- A practices ledger in `design-inspiration` (`practices.md` and six axis files): interface practices distilled in this pack's words from `emilkowalski/skills`, `elayadesign/ai-design-skills`, `MengTo/Skills` and `jakubkrehel/skills`, each with a strength (standard, convention, opinion), a scope in the brief's vocabulary, a check, and its sources. Draft, not yet read by any skill. `scripts/validate.py` checks every entry's fields, strength and sources.
+- A practices ledger in `design-inspiration` (`practices.md` and six axis files): interface practices distilled in this pack's words from `emilkowalski/skills`, `elayadesign/ai-design-skills`, `MengTo/Skills` and `jakubkrehel/skills`, each with a strength (standard, convention, opinion), a scope in the brief's vocabulary, a check, and its sources. `scripts/validate.py` checks every entry's fields, strength and sources.
+- `design-brief` names the practices a proposal follows and offers, `frontend-craft` treats a missed standard or convention as not done, and `design-review` scores a missed standard or convention like any other finding.
 
 ## [1.2.4] - 2026-12-07
 

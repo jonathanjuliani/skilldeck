@@ -72,7 +72,7 @@ The ledger is read with the read in hand, filtered by scope, never in full.
 
 | Skill | Moment | What it does with the ledger |
 | --- | --- | --- |
-| `design-brief` | After the one-sentence read | Nothing new in its body: its existing call to `design-inspiration` now also returns the practices whose scope matches the read, so the proposal can say which conventions it follows and which opinions it offers |
+| `design-brief` | After the one-sentence read | One sentence calls `design-inspiration` for the matching practices, so the proposal says which conventions it follows and which opinions it offers. Its existing call sits in the references step, so it would not fire without a reference |
 | `design-inspiration` | When called with a read | One when-link in `SKILL.md`: "with a read and no reference, filter `practices.md` by scope". Trim the same number of words elsewhere, since the body is over budget |
 | `frontend-craft` | Before handing over UI | The rewritten design-defaults bullet (first slice) also says the matching `convention` rows are part of done. No net body growth |
 | `design-review` | After the heuristic table | A short "Practices" pass: each matching row is pass, miss, or not assessable, citing its id. Misses of a `convention` row join the ranked table. `opinion` rows appear only as offers, never as findings |
@@ -147,7 +147,7 @@ This comes first because every later phase writes or cites ledger rows. The rule
 5. Add the ledger check to `scripts/validate.py`.
 6. Show the user the draft ledger, grouped by strength, before wiring any skill to it. The opinions are where taste enters, so they get a yes or a cut row by row.
 
-Status, 2026-12-15: steps 1 to 5 done. The `SKILL.md` files of all four sources were read (plus `RECIPES.md` for `emil`; `krehel`'s reference files were not). The draft has 108 entries: 12 `standard`, 67 `convention`, 29 `opinion`. It is not linked from any `SKILL.md` yet, which the validator allows. Step 6 is the open stop.
+Status, 2026-12-15: steps 1 to 5 done. The `SKILL.md` files of all four sources were read (plus `RECIPES.md` for `emil`; `krehel`'s reference files were not). The draft has 108 entries: 12 `standard`, 67 `convention`, 29 `opinion`. It is not linked from any `SKILL.md` yet, which the validator allows. Step 6 is done: on review, 5 opinions were promoted to convention (two already had two sources; three show a visible failure) and 4 were cut, leaving 104 entries (12 standard, 72 convention, 20 opinion). The ledger is wired into `design-brief`, `design-inspiration`, `frontend-craft` and `design-review`, with every body at or under its previous word count.
 
 What reading changed in this plan:
 

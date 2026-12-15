@@ -31,6 +31,10 @@ The ten, and what to look for in each, are in [heuristics.md](heuristics.md). Re
 
 **The dials do not move these scores.** Variance, motion and density are aesthetic choices; a 2 is a 2 on a playful marketing page and on a regulated dashboard. Accessibility findings in particular are never traded against a visual decision.
 
+## Then check the practices
+
+Call the Skill tool with "design-inspiration" for the practices whose scope matches the read, then mark each pass, miss, or not assessed, citing its id. A missed standard or convention is a finding: score it and rank it with the rest, id in the Finding cell. An opinion is never scored; offer it in one closing line.
+
 ## Output
 
 One table, ranked by impact rather than by heuristic order, so the first row is the thing to fix:

@@ -32,17 +32,16 @@ Not a pass at the end, because the things that go wrong are structural and expen
 - **Semantic elements before ARIA.** A real button, link, label, heading, and list carry keyboard behavior, focus handling, and screen reader semantics for free. ARIA is for what the platform does not express, and a wrong ARIA attribute is worse than none.
 - **Everything reachable by keyboard**, in an order that matches the visual one, with a focus indicator that is actually visible. Anything that traps focus, such as a modal, returns it where it came from.
 - **Every control has an accessible name**, and every input has a real label rather than a placeholder standing in for one.
-- **Contrast and target size meet the numbers.** When checking contrast or target size, the numbers are in [design-defaults.md](design-defaults.md). When the brief named an unattended or shared device, read [unattended.md](unattended.md).
+- **Contrast, target size and motion meet the numbers.** When checking contrast or target size, or adding motion, the numbers are in [design-defaults.md](design-defaults.md). When the brief named an unattended or shared device, read [unattended.md](unattended.md).
 - **Let the machine catch what it can.** Most of the list above is checkable by a linter or by `axe` in CI, and anything checkable should be a gate rather than a thing someone notices later. When deciding which accessibility obligations a linter or axe should gate, the tiers are in [a11y-baseline.md](a11y-baseline.md).
 - **Never signal with colour alone**, and honour a reduced-motion preference. On React Native the same obligations run through the accessibility props rather than through semantic tags.
 
 ## Rules
 
-- **Build to a read you did not invent.** Where none exists, get one from `design-brief` before styling anything.
 - **Follow the project's system.** An existing component, token, or pattern beats a better one you introduce alone. Consistency is most of what makes an interface feel designed.
 - **The library comes from the project.** Styling approach, component library and icon set are resolved, never assumed.
 - **Accessibility is not negotiable against aesthetics.** Where a visual choice breaks contrast, keyboard access, or a target size, the visual choice changes.
-- **Show, do not describe.** When a direction is uncertain, build the smallest real version and let the user look at it. Where several directions are worth comparing, build them side by side behind one route rather than describing the difference.
+- **Show, do not describe.** When a direction is uncertain, build the smallest real version and let the user look at it. Where several directions are worth comparing, build them side by side behind one route.
 
 ## Trust and failures a user can hit
 
@@ -61,7 +60,7 @@ Call the Skill tool with "security-hardening" when this change can put a token, 
 
 A copy change, a bug fix inside existing markup, and a screen that follows an established pattern exactly do not need a design read. Skip it where the decision is already made and your job is to match. Skip the composition guidance where you are editing a component rather than shaping one.
 
-The accessibility obligations do not have an exception. They are the part that yields to nothing, because the cost of adding them later is a rewrite and the cost of getting them wrong is falling on the user.
+The accessibility obligations do not have an exception. They are the part that yields to nothing, because adding them later is a rewrite and getting them wrong falls on the user.
 
 ## Before you hand it over
 
@@ -69,6 +68,6 @@ Check the interface for the three failures that most often survive: a control th
 
 When the surface waits on a request, also check the three failures in [async-states.md](async-states.md): a region that renders only on success, an error that looks empty, and a refetch that throws away the content already on screen.
 
-For anything user-facing about to ship, call the Skill tool with "design-review" for a scored pass.
+When there is a read, call the Skill tool with "design-inspiration" for the practices matching it: a missed standard or convention is not done. For anything user-facing about to ship, call the Skill tool with "design-review" for a scored pass.
 
 Then call the Skill tool with "verify-before-done", because a component that renders in front of you is the weakest possible evidence that it still builds, still type-checks, and still passes the tests around it.

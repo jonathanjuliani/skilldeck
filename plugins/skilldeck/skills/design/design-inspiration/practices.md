@@ -2,9 +2,12 @@
 
 A ledger of interface practices, distilled from external design skills and written in this pack's words. Each entry is a rule, how firmly it applies, where it applies, and how to check it. Nothing here is quoted, and no source's values, curves, scales, or setup are copied: those stay in their repositories.
 
-Snapshot date: 2026-12-15. Draft, not yet wired into any skill. This is a reading of the sources on that date, not their text. When a source changes, re-read it, update the rows that moved, and change the date.
+Snapshot date: 2026-12-15. This is a reading of the sources on that date, not their text. When a source changes, re-read it, update the rows that moved, and change the date.
 
 ## How to use it
+
+Four skills reach this ledger through `design-inspiration`: `design-brief` after the one-sentence read, so the proposal says which conventions it follows and which opinions it offers; `frontend-craft` before handing over UI, where a missed standard or convention is not done; `design-review` after the heuristic table, where a missed standard or convention is a scored finding; and `design-inspiration` itself when it reads a reference.
+
 
 Filter by the read, never read the whole ledger. Take the one-sentence read from design-brief (surface kind, audience, dials, domain), open only the axis files the task touches, and keep the entries whose scope matches. `any` matches everything.
 
@@ -69,4 +72,5 @@ Read, and deliberately not distilled, because each is a value, a recipe, a vendo
 - A fixed type scale, named text styles, spacing tokens, radius values, a dark background palette, hero gradient text, a floating navigation style, and a mandatory tagline-reveal section (`elaya`).
 - Font allow and ban lists, no italics, and no hyphens in copy (`elaya`). Taste, not failures.
 - GSAP as the primary system, the choice between named smooth-scroll libraries, a specific icon set, an image service, and a word-by-word heading reveal (`meng`).
+- Cut on review, 2026-12-15: will-change tuning (a `perf-audit` concern), shared alignment edges (no observable check), matching the colour notation (the project already wins), and search indexing of campaign pages (not a design decision).
 - Motion library API detail: shared layout ids, presence modes, lazy feature bundles (`krehel`). Library-specific, so it belongs with whichever library the project resolved.

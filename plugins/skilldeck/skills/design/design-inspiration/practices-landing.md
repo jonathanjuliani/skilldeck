@@ -46,13 +46,6 @@ Part of the [practices](practices.md) ledger. Read when the surface kind is a ma
 - **Check:** a risk reducer sits near the action, and it is true
 - **Sources:** elaya
 
-### landing-index-on-purpose
-- **Rule:** Campaign and time-bound pages are kept out of search indexes; evergreen offers whose intent matches the promise are indexed, with a clear title and description.
-- **Strength:** opinion
-- **Scope:** surface marketing page
-- **Check:** an ad-only page carries a noindex directive
-- **Sources:** elaya
-
 ## Copy
 
 ### landing-specific-copy

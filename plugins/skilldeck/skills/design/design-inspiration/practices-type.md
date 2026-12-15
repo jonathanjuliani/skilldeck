@@ -93,7 +93,7 @@ Part of the [practices](practices.md) ledger. Read the entries whose scope match
 
 ### type-case-in-css
 - **Rule:** Source text keeps its natural case, and uppercase is applied in CSS, so a redesign never means rewriting copy. Headings and buttons use sentence case.
-- **Strength:** opinion
+- **Strength:** convention
 - **Scope:** any
 - **Check:** no all-caps strings in source for display-only casing
 - **Sources:** krehel, elaya

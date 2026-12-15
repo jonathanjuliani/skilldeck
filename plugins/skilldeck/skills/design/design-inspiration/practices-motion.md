@@ -125,30 +125,23 @@ Part of the [practices](practices.md) ledger. Read the entries whose scope match
 
 ### motion-no-mount-animation-for-state
 - **Rule:** A component showing its default state on first render does not animate into it. Intentional entrances are the exception.
-- **Strength:** opinion
+- **Strength:** convention
 - **Scope:** any
 - **Check:** reloading a page does not animate toggles or tabs into their initial state
 - **Sources:** krehel
 
 ### motion-hover-fine-pointer
 - **Rule:** Hover motion runs only on a device with a fine pointer that can hover, since touch fires a false hover on tap. Press feedback needs no such gate.
-- **Strength:** opinion
+- **Strength:** convention
 - **Scope:** any
 - **Check:** hover animations sit inside a hover-and-fine-pointer media query
 - **Sources:** emil
 
 ### motion-theme-switch
 - **Rule:** Turn transitions off for the instant a theme switches, so every colour transition does not fire at once.
-- **Strength:** opinion
+- **Strength:** convention
 - **Scope:** any surface with a theme toggle
 - **Check:** switching theme does not smear
-- **Sources:** krehel
-
-### motion-will-change-sparingly
-- **Rule:** Add a will-change hint only after a visible stutter at the start or end of an animation, for the one property that animates, and never on everything.
-- **Strength:** opinion
-- **Scope:** any
-- **Check:** no will-change on all properties or on an element that never animates
 - **Sources:** krehel
 
 ## Reduced motion

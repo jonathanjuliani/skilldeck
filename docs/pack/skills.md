@@ -59,10 +59,10 @@ These skills are the decide half of System at Designs. The folder stays so that 
 
 - **design-brief** (model-invoked): establish the surface kind, the audience and what they are doing, the references, the dials, and the constraints that override taste. One sentence that the rest of the work is checked against.
 - **information-architecture** (model-invoked): content, hierarchy, navigation, screen and URL structure, naming and flows, decided before anything is styled.
-- **design-inspiration** (model-invoked): take a reference apart and reuse the reasoning rather than the pixels, including extracting a token set from a live page and knowing a convention from a signature.
+- **design-inspiration** (model-invoked): take a reference apart and reuse the reasoning rather than the pixels, including extracting a token set from a live page and knowing a convention from a signature. Holds the practices ledger: interface practices distilled from external design skills, each with a strength, a scope and a check, filtered by the read.
 - **curate-design-inspiration** (model-invoked): after user confirmation, discover categories and live examples from curated galleries, dedupe against the store, and write new capture entries to the personal store.
 - **design-tokens** (model-invoked): name decisions by role rather than by value, define both themes together, and adopt a token system in a codebase that hardcodes values today.
-- **design-review** (model-invoked): scored usability critique ranked by user impact, so a finding is a row a team can prioritise instead of an opinion.
+- **design-review** (model-invoked): scored usability critique ranked by user impact, so a finding is a row a team can prioritise instead of an opinion. Checks the practices that match the read.
 
 They run in that order on a new surface: a read, then the structure, then the direction and its tokens, then the build in `engineering/`, then the score. On an existing product most of it is already answered and the job is to inherit rather than decide.
 

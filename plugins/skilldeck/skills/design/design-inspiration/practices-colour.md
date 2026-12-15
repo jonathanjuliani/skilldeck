@@ -33,14 +33,6 @@ Part of the [practices](practices.md) ledger. Read when colour, tokens, or a the
 - **Check:** no ramp built by changing lightness alone in HSL
 - **Sources:** krehel
 
-### colour-match-notation
-- **Rule:** Keep the project's colour notation. One notation used consistently beats a mix. A new system may start in a perceptual space as an offer.
-- **Strength:** opinion
-- **Scope:** any
-- **Check:** one colour notation across the token file
-- **Yields to:** the project's notation
-- **Sources:** krehel
-
 ## Meaning
 
 ### colour-not-alone

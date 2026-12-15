@@ -48,7 +48,7 @@ Part of the [practices](practices.md) ledger. States and feedback that every sur
 
 ### interface-press-feedback
 - **Rule:** A pressed button gives immediate feedback, such as a slight scale or shift. A disabled button never responds to a press, and a component can opt out where motion would distract.
-- **Strength:** opinion
+- **Strength:** convention
 - **Scope:** any
 - **Check:** pressed and disabled states differ
 - **Sources:** emil, krehel, elaya

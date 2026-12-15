@@ -41,13 +41,6 @@ A spacing value that differs from a default is not a finding. A clip, an overlap
 - **Check:** tab order follows the visual order
 - **Sources:** wcag (1.3.2, 2.4.3), krehel
 
-### layout-shared-edges
-- **Rule:** Align to a small set of shared edges, with one spacing step per nesting level.
-- **Strength:** opinion
-- **Scope:** any
-- **Check:** content in a section starts on the same few edges
-- **Sources:** krehel
-
 ## Hidden and long content
 
 ### layout-hidden-content-cue
