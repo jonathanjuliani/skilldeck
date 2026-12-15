@@ -14,6 +14,7 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 ### Changed
 
 - `frontend-craft`'s design defaults gate motion on frequency and purpose before any duration or curve: keyboard and all-day actions stay instant, hover motion only runs on a fine pointer, and reduced motion keeps a short fade where it explains a change.
+- `design-inspiration`'s motion page says how to build cinematic motion: a scroll story earns its place only when each section prepares the next, the first frame is complete with motion off, and one system owns scroll. A timeline library or 3D is offered from `frontend-craft`'s Candidates by read and installed only through `dependency-choice`.
 - A new "Candidates by read" section offers an easing set, a typeface, a timeline library, or 3D only when the read opens that row and the project has not decided. Each is an offer that waits for a yes, and installs go through `dependency-choice`. None of them is a community default.
 
 ### Fixed

@@ -202,6 +202,8 @@ Milestone: the classification file and the build file agree, and a cinematic pag
 
 Cut line: the paragraph ships. The two library offers can wait.
 
+Status, 2026-12-15: done, nothing cut. `## Building cinematic motion` sits between Complexity and Types. Each rule cites its ledger id. The GSAP and Three.js offers point at `frontend-craft`'s Candidates by read instead of being restated, and installs go through `dependency-choice`. "What does not transfer" now says its library rule is about captures, and Related names the candidates. MengTo/Skills is named in the candidates table, so `motion.md` does not repeat it.
+
 ## Phase 2: landing sequence, honest assets, Geist
 
 File: `skills/design/design-inspiration/patterns.md`. A short `**Landing sequence**` block after the `**Landing and marketing**` archetype list.
