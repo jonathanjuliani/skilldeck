@@ -35,6 +35,8 @@ The ten, and what to look for in each, are in [heuristics.md](heuristics.md). Re
 
 Call the Skill tool with "design-inspiration" for the practices whose scope matches the read, then mark each pass, miss, or not assessed, citing its id. A missed standard or convention is a finding: score it and rank it with the rest, id in the Finding cell. An opinion is never scored; offer it in one closing line.
 
+When the review turns on grouping, spacing, resize, translation, or mirroring, read [layout.md](layout.md) for what counts as a layout finding and how to stress the screen. When the target is a diff, a branch, or uncommitted work, read [change.md](change.md): each finding is marked introduced, a regression, or already there, and the change is judged by the first two.
+
 ## Output
 
 One table, ranked by impact rather than by heuristic order, so the first row is the thing to fix:
@@ -47,7 +49,7 @@ One table, ranked by impact rather than by heuristic order, so the first row is 
 | Consistency | 3 | Three button heights across the flow | Reads as unfinished; no task blocked |
 ```
 
-Then two lines: what to fix first, and what you are deliberately not raising. A review that lists everything at equal weight has done the ranking work and thrown it away.
+Then two lines: what to fix first, and what you are deliberately not raising. Where someone wants a deeper craft pass on layout, type, colour, or motion after the table, the `better-*` skills in jakubkrehel/skills do that pass if installed; this review is complete without them. A review that lists everything at equal weight has done the ranking work and thrown it away.
 
 State what you could not assess. A review from reading code has not seen the interface run; say so rather than implying you did. Where the project can be launched, launch it. A screenshot answers questions that source cannot, and Claude Code ships a `/run` skill for exactly this.
 

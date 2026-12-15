@@ -263,6 +263,8 @@ Milestone: a pull-request review can say what the change did, a layout note is a
 
 Cut line: ship `change.md` first. `layout.md` is the part to drop. The Krehel line can wait.
 
+Status, 2026-12-15: done, nothing cut. `review-change-scope` was promoted to convention, because `change.md` applies it and its check is a visible failure: a change held back by a defect it did not introduce. `layout.md` points to the ledger's layout entries rather than repeating them, and holds only how to judge layout and how to stress the screen. The Krehel line sits under Output. The `design-review` body is 1,032 words. The `inspirations.md` row for `jakubkrehel/skills` is phase 5.
+
 ## Phase 4: directions, only when asked
 
 Replace the `## When the read is genuinely ambiguous` paragraph in `skills/design/design-brief/SKILL.md` with a when-link to a new `directions.md`, keeping the one-question rule in the body.

@@ -99,9 +99,9 @@ Part of the [practices](practices.md) ledger. States and feedback that every sur
 
 ### review-change-scope
 - **Rule:** On a diff, mark each finding as introduced by the change, a regression, or already there, and judge the change by the first two.
-- **Strength:** opinion
+- **Strength:** convention
 - **Scope:** any review of a diff, branch, or uncommitted work
-- **Check:** every finding carries one of the three marks
+- **Check:** every finding carries one of the three marks, and no change is held back by a defect it did not introduce
 - **Sources:** krehel
 
 ### review-read-only
