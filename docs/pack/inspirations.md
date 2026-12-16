@@ -15,7 +15,13 @@ This pack is self-contained: nothing here requires another plugin to work. A few
 | A standalone session that grills a plan you already have | `grill-me` and `grill-with-docs` in [mattpocock/skills](https://github.com/mattpocock/skills). `align-first` here runs one cheap pass every time and escalates into a bounded interview when that pass does not land, which covers the same ground from the other end |
 | A deeper test-driven discipline | `obra/superpowers` and `mattpocock/skills` both ship one. `testing-strategy` here carries the loop well enough to work alone |
 | Extracting a token set from a live site | [arvindrk/extract-design-system](https://github.com/arvindrk/extract-design-system), which `design-inspiration` points at rather than reimplementing |
+| A strong interface easing set, when the project has no curve tokens | `animate` in [emilkowalski/skills](https://github.com/emilkowalski/skills). Offered from the Candidates by read in `frontend-craft`'s design defaults; the motion gate there still decides whether anything moves |
+| A landing-page typeface candidate, when no face is settled | Geist, as `landing-page-design` in [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) uses it. One candidate beside keeping the project face |
+| A timeline and scroll-story library, when cinematic motion is beyond CSS | GSAP, as `build-awwwards-quality-sites` in [MengTo/Skills](https://github.com/MengTo/Skills) uses it. Installed only through `dependency-choice`. Three.js only when the scene is the point of the brief |
+| A craft pass after a scored usability review | `better-layout`, `better-typography`, `better-colors`, `better-motion` and `better-interface` in [jakubkrehel/skills](https://github.com/jakubkrehel/skills). `design-review` names it after its table and is complete without it |
 | Building and stress-testing a domain model | `domain-modeling` in [mattpocock/skills](https://github.com/mattpocock/skills). `agent-instructions` here covers what a `CONTEXT.md` should contain |
+
+The four design companions above (all MIT, links checked 2026-12-15) are also distilled into `design-inspiration`'s practices ledger: each practice is written in this pack's words, with a strength, a scope, a check, and its sources. The ledger is this pack's reading of those skills on that date, not their text, so the pack applies the ideas whether or not the companions are installed. Their values, curves, scales and setup stay in their repositories.
 
 Claude Code's own `/code-review`, `/simplify`, `/run` and `dataviz` are referenced in a few places and ship with that harness. On Codex, Cursor or Gemini you will want an equivalent, and the skills that mention them say so rather than depending on them.
 

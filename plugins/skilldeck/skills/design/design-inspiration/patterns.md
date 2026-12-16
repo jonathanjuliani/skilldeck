@@ -35,6 +35,17 @@ These are shapes, not styles, and picking one deliberately is the point. Each su
 - **Panel grid.** Several panels of unequal size, each carrying one capability. Suits products with a handful of distinct features; degrades into a wall when there are too many.
 - **Editorial.** Typography as the primary visual, long-form structure, figures between passages. Suits point-of-view content and portfolios.
 
+**Landing sequence**
+
+Whichever archetype is chosen, a landing page is one offer, for one audience, with one primary action. Settle that action before any visual decision. The rules below are entries in the [practices ledger](practices-landing.md), which holds their sources and checks.
+
+- **Above the fold:** the outcome for this audience, a line on what it is, the one action, one proof, and a real product image or the brief's focal asset. Nothing competes with the action (`landing-one-offer`, `landing-above-the-fold`).
+- **The end repeats the start.** The last action is the first one, and the page is whole: navigation, the sections between, a final action, a footer (`landing-close-with-the-same-action`).
+- **Facts are real or marked.** On a real product, a missing price, guarantee, statistic, testimonial, or logo stays a visible placeholder, never an invented one (`landing-no-invented-facts`, `landing-no-fake-proof`).
+- **Offer, do not impose,** the rest: answering the main objection with proof beside each claim, matching the headline to the ad when a visit comes from one, and a real risk reducer near the action. Each is an opinion in the ledger, so name it and wait for a yes (`landing-objection-and-proof`, `landing-message-match`, `landing-risk-reversal`).
+
+When no typeface is settled, a face is a candidate rather than a pick, and the candidates are in `frontend-craft`'s design defaults.
+
 **Application surfaces**
 
 - **List and detail.** The default for anything with records. Predictable, keyboard-friendly, hard to get wrong.
@@ -63,6 +74,9 @@ The highest-signal list here. Each of these is common in generated interfaces an
 - **More type sizes than anyone needs.** Restrained interfaces use a handful of sizes and two weights. Every extra size weakens the hierarchy the others were establishing.
 - **Colour as the only signal.** State communicated by hue alone fails for colour vision deficiency, in greyscale, and in bright sunlight.
 - **A dark theme retrofitted.** Inverting a palette designed in light produces contrast failures. Define by role from the start.
+- **A CSS drawing standing in for the product.** A shape-built mock of a screen says the real one was not ready to show. Icons, brand marks, and data graphics are fine.
+- **A logo wall of companies that are not customers.** Borrowed proof is worse than none; with nothing honest to show, leave the row out.
+- **Generated faces presented as real people.** A testimonial needs a real, consenting person behind it, or it stays a placeholder.
 - **Perfect data in every example.** Names that fit, no empty lists, no errors, no loading. The states that break a layout are the ones nobody mocked up.
 - **A full-page or full-screen spinner over content already on screen.** The user had a place. A refetch that blanks it takes that place away.
 - **Shimmer as decoration.** Layout reservation transfers. A page or screen that sparkles while it loads does not.

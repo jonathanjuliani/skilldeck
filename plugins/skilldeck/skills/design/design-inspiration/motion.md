@@ -26,6 +26,18 @@ How hard the motion is to build and to keep accessible, independent of how loud 
 
 Match complexity to the brief, not to taste. High complexity in an operator tool is usually the wrong level, even if the reference is beautiful.
 
+## Building cinematic motion
+
+The sections above classify motion; this one is for when the brief asks for cinematic motion and something has to be built. The rules come from the [practices ledger](practices-motion.md), which holds their sources and checks.
+
+- **A scroll story earns its place** when each section prepares the next. Scroll that only fades sections in is noise, and a reveal fires once (`motion-reveal-once`).
+- **The first frame is the page.** With scripting, smooth scroll, WebGL, and motion all off, the page reads and the main action works; navigation and the message never wait on an intro (`motion-first-frame-complete`). Under reduced motion, smooth scroll and scrubbed timelines are bypassed and the final state shows at once (`motion-reduced-skips-scroll`).
+- **One system owns scroll**, and one system owns each animated property: never two smooth-scroll engines, never a timeline and CSS on the same property (`motion-one-scroll-owner`).
+- **The cheapest tool first.** CSS transitions, scroll-driven animation, and view transitions before a library (`motion-cheapest-tool`). Split text keeps one accessible name (`motion-split-text-accessible`).
+- **A named award sequence stays a signature.** Take what it explains, not its choreography.
+
+When CSS is not enough, the library is a decision, not a default. If a motion library is installed, use it. Otherwise the timeline library and 3D rows in `frontend-craft`'s Candidates by read apply: offer the candidate with its reason and wait for a yes, then Call the Skill tool with "dependency-choice" before anything is installed. 3D is offered only when complexity is high and the scene is the point of the brief, and the default answer is that you do not need it; a shader used as background texture is not an offer (`motion-3d-when-the-scene-is-the-point`, `motion-3d-discipline`).
+
 ## Types
 
 What kind of movement you are looking up. A capture can carry more than one type when the live read is distinctive for each.
@@ -57,10 +69,10 @@ When the user asks for more motion on a surface, filter the seed by type and com
 - Ambient loops that never explain a change (noise and an accessibility debt).
 - Scroll-entrance on every section at scanning density (fights the job).
 - Full-viewport cinematic defaults borrowed into operator tools.
-- Implementation recipes (a named library, a timeline of durations). Record the finding: "scroll position equals state", not the tool that produced it.
+- Implementation recipes (a named library, a timeline of durations). Record the finding: "scroll position equals state", not the tool that produced it. This is about captures: building is the section above.
 
 ## Related
 
 - Reading method: this skill's Motion step in [SKILL.md](SKILL.md).
 - Dial mapping: Call the Skill tool with "design-brief".
-- Build constraints: Call the Skill tool with "frontend-craft" for duration, easing, and `prefers-reduced-motion`.
+- Build constraints: Call the Skill tool with "frontend-craft" for duration, easing, `prefers-reduced-motion`, and the Candidates by read.

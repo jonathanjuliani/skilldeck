@@ -46,15 +46,17 @@ Treat the output as a **starting point to edit, never a result to ship**:
 
 A reference read and discarded teaches once. When you write the store entry, use the format and the rules in [capture.md](capture.md), including where it goes: the public library checkout when they want it published, the scratch pad otherwise, the shipped seed in [references/](references/) only when they ask to ship a starter. One file per reference, recording what you took, **what you rejected and why**, the surface and audience it came from, domains from [taxonomy.md](taxonomy.md), optional principles, and a date. Do not commit or push.
 
-Which entries feed *this* task is a confirmed working set, not a silent outrank. The seed is the starter that travels with the plugin. The public library is the larger set.
+Which entries feed *this* task is a confirmed working set, not a silent outrank.
 
-Offer capture rather than writing silently. When this task needs the inspiration *store* (not only a named live URL, screenshot, or paste), read [store-selection.md](store-selection.md) before opening any capture; stop until the user confirms the task working set. Do not load that companion when the store is unused. After the set is locked, open at most two or three bodies and follow [capture.md](capture.md). When the accepted set is thin for this surface, audience, and domain, or the user wants the base updated from galleries, Call the Skill tool with "curate-design-inspiration" (it will confirm before any crawl or write).
+Offer capture rather than writing silently. When this task needs the inspiration *store* (not only a named live URL, screenshot, or paste), read [store-selection.md](store-selection.md) before opening any capture; stop until the user confirms the task working set. After the set is locked, open at most two or three bodies and follow [capture.md](capture.md). When the accepted set is thin for this surface, audience, and domain, or the user wants the base updated from galleries, Call the Skill tool with "curate-design-inspiration" (it will confirm before any crawl or write).
 
 ## Know convention from signature
 
-The most useful distinction in this skill. A **convention** is a pattern so widespread that departing from it costs the user; reuse it freely. A **signature** is one product's recognisable choice; reusing it is imitation.
+A **convention** is a pattern so widespread that departing from it costs the user; reuse it freely. A **signature** is one product's recognisable choice; reusing it is imitation.
 
-[patterns.md](patterns.md) records the conventions worth reusing, the archetypes worth choosing between, and the things mature interfaces reliably avoid. Read it when you are distinguishing convention from signature, last section first: it is the highest-signal part, and it is mostly a list of what generated interfaces do that shipped ones do not. [motion.md](motion.md) is the parallel axis for how the interface moves; read it when assigning intensity, complexity, and type, independently of the layout archetype.
+[patterns.md](patterns.md) records the conventions worth reusing, the archetypes worth choosing between, and the things mature interfaces reliably avoid. Read it when you are distinguishing convention from signature, last section first: it lists what generated interfaces do and shipped ones do not. [motion.md](motion.md) is the parallel axis for how the interface moves; read it when assigning intensity, complexity, and type, independently of the layout archetype.
+
+[practices.md](practices.md) is the ledger of sourced practices, each with a strength, scope and check. Called with a read, reference or not, filter it by scope and return the matching entries; opinions are offered, never applied.
 
 ## Rules
 

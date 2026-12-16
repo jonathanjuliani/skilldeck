@@ -6,6 +6,25 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 ## [Unreleased]
 
+### Added
+
+- A practices ledger in `design-inspiration` (`practices.md` and six axis files): interface practices distilled in this pack's words from `emilkowalski/skills`, `elayadesign/ai-design-skills`, `MengTo/Skills` and `jakubkrehel/skills`, each with a strength (standard, convention, opinion), a scope in the brief's vocabulary, a check, and its sources. `scripts/validate.py` checks every entry's fields, strength and sources.
+- `design-review` reads `change.md` on a diff, branch, or uncommitted work: each finding is marked introduced, a regression, or already there, removed lines are read for lost names, focus, and reduced-motion paths, and the pre-existing list is capped. It reads `layout.md` when layout is in question, where a finding is a clip, overlap, misread group, broken mirror, or hidden control, never a value that merely differs. After the table it can name the `better-*` craft pass in jakubkrehel/skills.
+- `design-brief` offers three directions from different schools (dense tool, editorial type, product evidence, cinematic scroll), but only when someone asks for options and no established language exists. Each direction is a read sentence, what it takes from which reference, and what it costs, followed by one question. Every other brief stays one inferred sentence.
+- `design-brief` names the practices a proposal follows and offers, `frontend-craft` treats a missed standard or convention as not done, and `design-review` scores a missed standard or convention like any other finding.
+
+### Changed
+
+- `frontend-craft`'s design defaults gate motion on frequency and purpose before any duration or curve: keyboard and all-day actions stay instant, hover motion only runs on a fine pointer, and reduced motion keeps a short fade where it explains a change.
+- `design-inspiration`'s motion page says how to build cinematic motion: a scroll story earns its place only when each section prepares the next, the first frame is complete with motion off, and one system owns scroll. A timeline library or 3D is offered from `frontend-craft`'s Candidates by read and installed only through `dependency-choice`.
+- A landing sequence in `design-inspiration`'s patterns: one offer, one audience, one action settled before any visual decision. It covers what goes above the fold, a close that repeats the first action, and real facts or marked placeholders. Objection handling, ad matching and risk reversal are offered, not imposed. `design-brief` names the one action at the surface-kind step. Three new avoid-list lines cover a CSS drawing standing in for the product, a logo wall of non-customers, and generated faces presented as real people.
+- `docs/pack/inspirations.md` lists the four design companions (easing set, landing typeface, timeline library, craft pass) as optional, each with the skill that offers it, and says their ideas are distilled into the practices ledger.
+- A new "Candidates by read" section offers an easing set, a typeface, a timeline library, or 3D only when the read opens that row and the project has not decided. Each is an offer that waits for a yes, and installs go through `dependency-choice`. None of them is a community default.
+
+### Fixed
+
+- The motion default no longer recommends ease-in for leaving. Entrances and exits both ease out.
+
 ## [1.2.4] - 2026-12-07
 
 ### Added
