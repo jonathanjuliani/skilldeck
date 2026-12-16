@@ -6,6 +6,8 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
 ### Added
 
 - A practices ledger in `design-inspiration` (`practices.md` and six axis files): interface practices distilled in this pack's words from `emilkowalski/skills`, `elayadesign/ai-design-skills`, `MengTo/Skills` and `jakubkrehel/skills`, each with a strength (standard, convention, opinion), a scope in the brief's vocabulary, a check, and its sources. `scripts/validate.py` checks every entry's fields, strength and sources.
@@ -152,7 +154,8 @@ Add each change under **Unreleased** as you make it; `python3 scripts/version.py
 
 Baseline. The manifests already said 0.1.0. History before this file is in git.
 
-[Unreleased]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.4...HEAD
+[Unreleased]: https://github.com/jonathanjuliani/skilldeck/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.4...v1.3.0
 [1.2.4]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/jonathanjuliani/skilldeck/compare/v1.2.1...v1.2.2
